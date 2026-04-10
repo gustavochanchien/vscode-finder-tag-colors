@@ -1,0 +1,112 @@
+{
+  "name": "finder-folder-colors",
+  "displayName": "Finder Folder Colors",
+  "description": "Colors files and folders in VS Code's explorer to match their macOS Finder tag colors",
+  "version": "0.0.1",
+  "publisher": "TapTiger",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/gustavochanchien/vscode-finder-tag-colors.git"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "colors": [
+      {
+        "id": "finderTag.gray",
+        "description": "Color for files/folders tagged Gray in Finder",
+        "defaults": { "dark": "#8E8E93", "light": "#8E8E93", "highContrast": "#8E8E93", "highContrastLight": "#8E8E93" }
+      },
+      {
+        "id": "finderTag.green",
+        "description": "Color for files/folders tagged Green in Finder",
+        "defaults": { "dark": "#30D158", "light": "#248A3D", "highContrast": "#30D158", "highContrastLight": "#248A3D" }
+      },
+      {
+        "id": "finderTag.purple",
+        "description": "Color for files/folders tagged Purple in Finder",
+        "defaults": { "dark": "#BF5AF2", "light": "#9B40C1", "highContrast": "#BF5AF2", "highContrastLight": "#9B40C1" }
+      },
+      {
+        "id": "finderTag.blue",
+        "description": "Color for files/folders tagged Blue in Finder",
+        "defaults": { "dark": "#0A84FF", "light": "#0071E3", "highContrast": "#0A84FF", "highContrastLight": "#0071E3" }
+      },
+      {
+        "id": "finderTag.yellow",
+        "description": "Color for files/folders tagged Yellow in Finder",
+        "defaults": { "dark": "#FFD60A", "light": "#B07D00", "highContrast": "#FFD60A", "highContrastLight": "#B07D00" }
+      },
+      {
+        "id": "finderTag.red",
+        "description": "Color for files/folders tagged Red in Finder",
+        "defaults": { "dark": "#FF453A", "light": "#C4161C", "highContrast": "#FF453A", "highContrastLight": "#C4161C" }
+      },
+      {
+        "id": "finderTag.orange",
+        "description": "Color for files/folders tagged Orange in Finder",
+        "defaults": { "dark": "#FF5722", "light": "#BF360C", "highContrast": "#FF5722", "highContrastLight": "#BF360C" }
+      }
+    ],
+    "commands": [
+      {
+        "command": "finderTagColors.refresh",
+        "title": "Finder Tag Colors: Refresh"
+      }
+    ],
+    "configuration": {
+      "title": "Finder Folder Colors",
+      "properties": {
+        "finderTagColors.showBadge": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a ● dot badge next to files and folders that have a Finder tag."
+        },
+        "finderTagColors.tagSelection": {
+          "type": "string",
+          "enum": ["first", "second", "secondToLast", "last"],
+          "enumDescriptions": [
+            "Use the first tag assigned in Finder",
+            "Use the second tag assigned in Finder",
+            "Use the second-to-last tag assigned in Finder",
+            "Use the most recently assigned tag in Finder"
+          ],
+          "default": "last",
+          "description": "Which tag's color to use when a file or folder has multiple Finder tags."
+        },
+        "finderTagColors.applyTo": {
+          "type": "string",
+          "enum": ["both", "foldersOnly", "filesOnly"],
+          "enumDescriptions": [
+            "Apply colors to both files and folders",
+            "Only apply colors to folders",
+            "Only apply colors to files"
+          ],
+          "default": "both",
+          "description": "Whether to apply Finder tag colors to files, folders, or both."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.js",
+    "watch": "node build.js --watch",
+    "package": "vsce package",
+    "vscode:prepublish": "node build.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {
+    "bplist-parser": "^0.3.1"
+  }
+}
